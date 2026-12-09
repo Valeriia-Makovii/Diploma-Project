@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang = "uk">
+    <head>
+        <meta charset = "UTF-8">
+        <title> Симулятор </title>
+        <link rel = "stylesheet" href = "{{ url_for('static', filename = 'style.css') }}">
+        <script src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"> </script>
+        </head> 
+        <body>
+            <header class = "top-nav"> <a href = "{{ url_for('profile') }}" class = "profile-btn"> {{ user_name }} </a> </header>
+            <div class = "app-container">
+                <aside class = "sidebar">
+                    <h2> Налаштування моделювання </h2>
+                    <form method = "POST">
+                        <div class = "field">
+                            <label> Назва проєкту </label>
+                        <input type = "text" name = "project_name" placeholder = "Наприклад: Вітальня" class = "text-input" value = "{{ project_name }}">
+                        </div>
+                        <div class = "field">
+                            <label> 1. Оберіть колір стін </label>
+                            <div class = "picker-container">
+                                <input type = "color" name = "color" value = "{{ color }}" oninput = "this.nextElementSibling.textContent = this.value.toUpperCase()">
+                                <span style = "font-weight:bold;"> {{ color }} </span>
+                            </div>
+                        </div>
+                        <div class = "field">
+                            <label> 2. Розташування вікна </label>
+                            <div class = "radio-group">
+                                <label> <input type = "radio" name = "direction" value = "south" {% if direction == 'south' %}checked{% endif %}> ПІВДЕНЬ </label>
+                                <label> <input type = "radio" name = "direction" value = "north" {% if direction == 'north' %}checked{% endif %}> ПІВНІЧ </label>
+                                <label> <input type = "radio" name = "direction" value = "east" {% if direction == 'east' %}checked{% endif %}> СХІД </label>
+                                <label> <input type = "radio" name = "direction" value = "west" {% if direction == 'west' %}checked{% endif %}> ЗАХІД </label>
+                            </div>
+                        </div>
+                        <div class = "field">
+                            <label> 3. Час доби </label>
+                            <div class = "radio-group">
+                                <label> <input type = "radio" name = "time" value = "morning" {% if time == 'morning' %}checked{% endif %}> РАНОК </label>
+                                <label> <input type = "radio" name = "time" value = "day" {% if time == 'day' %}checked{% endif %}> ДЕНЬ </label>
+                                <label> <input type = "radio" name = "time" value = "evening" {% if time == 'evening' %}checked{% endif %}> ВЕЧІР </label>
+                                <label> <input type = "radio" name = "time" value = "night" {% if time == 'night' %}checked{% endif %}> НІЧ </label>
+                            </div>
+                        </div>
+                        <div class = "field">
+                            <label> 4. Погода </label>
+                            <div class = "radio-group">
+                                <label> <input type = "radio" name = "weather" value = "sunny" {% if weather == 'sunny' %}checked{% endif %}> СОНЦЕ </label>
+                                <label> <input type = "radio" name = "weather" value = "cloudy" {% if weather == 'cloudy' %}checked{% endif %}> ХМАРИ </label>
+                                <label> <input type = "radio" name = "weather" value = "rain" {% if weather == 'rain' %}checked{% endif %}> ДОЩ </label>
+                                <label> <input type = "radio" name = "weather" value = "foggy" {% if weather == 'foggy' %}checked{% endif %}> ТУМАН </label>
+                            </div>
+                        </div>
+                        <div class = "field">
+                            <label> 5. Штучне освітлення </label>
+                            <div class = "radio-group">
+                                <label> <input type = "radio" name = "light" value = "none" {% if light == 'none' %}checked{% endif %}> ВИМКНЕНО </label>
+                                <label> <input type = "radio" name = "light" value = "neutral" {% if light == 'neutral' %}checked{% endif %}> ДЕННА ЛАМПА </label>
+                                <label> <input type = "radio" name = "light" value = "warm" {% if light == 'warm' %}checked{% endif %}> ТЕПЛЕ (РОЗЖ.) </label>
+                                <label> <input type = "radio" name = "light" value = "cold" {% if light == 'cold' %}checked{% endif %}> ХОЛОДНЕ (LED) </label>
+                            </div>
+                        </div>
+                        <button type = "submit" name = "action" value = "simulate" class = "btn-main"> Змоделювати колір </button>
+                        <button type = "submit" name = "action" value = "save" class = "btn-main btn-save-accent"> Зберегти результат </button>
+                    </form>
+                </aside>
+                <main class = "content-center">
+                    <div id = "export-area">
+                        <div class = "comparison-row">
+                            <div class = "swatch-card"> <p> Обраний колір </p>
+                                <div class = "big-swatch" style = "background-color: {{ color }};"> </div>
+                                <code> {{ color }} </code>
+                            </div>
+                            <div class = "arrow"> → </div>
+                            <div class = "swatch-card"> <p >Результат освітлення </p> 
+                                <div class="big-swatch" style="background-color: {{ result }};"> </div>
+                                <code> {{ result }} </code>
+                            </div>
+                        </div>
+                        <div class = "analysis-card">
+                            <h3> Детальний аналіз освітлення </h3>
+                            <div class="info-item">
+                                <span class="icon">📍</span>
+                                <div> 
+                                    <strong> Особливість кольору: </strong> 
+                                    <p> {{ color_feature }} </p>
+                                </div>
+                            </div>
+                            <div class = "info-item"> 
+                                <span class = "icon">💡</span>
+                                <div>
+                                    <strong> Порада щодо освітлення: </strong>
+                                    <p> {{ advice }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type = "button" class = "btn-export" onclick = "downloadReport()"> Завантажити звіт (PNG) </button>
+                </main>
+                <aside class = "projects-aside">
+                    <h3> Збережені проєкти </h3>
+                    <div class = "projects-list">
+                        {% if not projects %}<p style = "font-size:13px; color:#999;"> У вас ще немає збережених проєктів. </p> 
+                        {% endif %}
+                        {% for p in projects %}
+                        <div class = "project-wrapper">
+                            <a href = "{{ url_for('simulator', load_id=p.id) }}" class = "project-item">
+                                <div class = "mini-preview" style = "background: linear-gradient(90deg, {{ p.color }} 50%, {{ p.result }} 50%);"> </div>
+                                <div class = "project-info"> 
+                                    <strong> {{ p.name }} </strong>
+                                    <span> {{ p.date }} </span>
+                                </div> 
+                            </a>
+                            <a href = "{{ url_for('delete_project', project_id=p.id) }}" class = "delete-btn" title = "Видалити"> ✕ </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </aside>
+            </div>
+            
+            <script>
+                const colorInput = document.querySelector('input[type="color"]');
+                colorInput.addEventListener('input', (e) => {
+                    document.querySelector('span[style="font-weight:bold;"]').textContent = e.target.value.toUpperCase();
+                });
+
+                function downloadReport() {
+                    const exportArea = document.getElementById('export-area');
+                
+                    html2canvas(exportArea, {
+                        backgroundColor: '#ffffff',
+                        scale: 2
+                    }).then(canvas => {
+                        const link = document.createElement('a');
+                        link.download = 'color-analysis-report.png';
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                    });
+                }
+            </script>
+        </body>
+</html>

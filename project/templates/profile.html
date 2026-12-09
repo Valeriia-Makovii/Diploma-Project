@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang = "uk">
+    <head>
+        <meta charset = "UTF-8">
+        <title> Особистий кабінет </title>
+        <link rel = "stylesheet" href = "{{ url_for('static', filename = 'style.css') }}">
+    </head>
+    <body class = "auth-body">
+        <div class = "auth-card profile-card"> 
+            <h2> Особистий кабінет </h2>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash-msg flash-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+            <div class = "profile-info-box">
+                <p> <strong> Користувач: </strong> {{ user_name }} </p>
+                <p> <strong> Проєктів збережено: </strong> {{ project_count }} </p>
+            </div>
+            <div class = "profile-section">
+                <h3 class = "section-title"> Змінити пароль </h3>
+                <form action = "{{ url_for('change_password') }}" method = "post">
+                    <input type = "password" name = "old_password" class = "text-input" placeholder = "Старий пароль" required>
+                    <input type = "password" name = "new_password" class = "text-input" placeholder = "Новий пароль" minlength = "8" required>
+                    <button type = "submit" class = "btn-main"> Оновити пароль </button>
+                </form>
+            </div>
+            <div class = "profile-actions-group">
+                <a href = "{{ url_for('simulator') }}" class = "btn-main"> Повернутись до симулятора </a>
+                <a href = "{{ url_for('logout') }}" class = "logout-link"> Вийти з акаунта </a>
+            </div> 
+        </div>
+    </body>
+</html>

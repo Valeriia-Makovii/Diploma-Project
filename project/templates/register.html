@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang = "uk">
+  <head>
+    <meta charset = "UTF-8">
+    <title> Реєстрація </title>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename = 'style.css') }}">
+  </head>
+  <body class = "auth-body">
+    <div class = "auth-card">
+      <h2> Створити акаунт </h2>
+      {% with messages = get_flashed_messages(with_categories = true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class = "flash-msg flash-{{ category }}">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+      <form method = "POST">
+        <input type = "text" name = "fullname" class = "text-input" placeholder = "Ваше ПІБ" required>
+        <input type = "email" name = "email" class = "text-input" placeholder = "Ваш Email" required>
+        <input type = "password" name = "password" class = "text-input" placeholder = "Пароль (мін. 8 символів)" minlength = "8" required>
+        <button type = "submit" class = "btn-main"> Зареєструватися </button>
+      </form>
+      <p class = "auth-footer"> Вже є акаунт? <a href = "{{ url_for('login') }}" class = "secondary-link"> Увійти </a> </p>
+    </div>
+  </body>
+  </html>
+  
