@@ -1,1 +1,711 @@
+@import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
 
+/* =========================
+   БАЗОВІ СТИЛІ САЙТУ
+========================= */
+
+/* Загальні стилі для всієї сторінки */
+body {
+    margin: 0;
+    font-family: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+}
+
+/* =========================
+   КНОПКИ ТА ВЕРХНЯ НАВІГАЦІЯ
+========================= */
+
+/* Контейнер верхньої навігації справа зверху */
+.top-nav {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    z-index: 1000;
+}
+
+/* Кнопка профілю у верхній навігації */
+.profile-btn {
+    text-decoration: none;
+    background-color: #ffffff;
+    color: #444;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid #444;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+/* Основна чорна кнопка для головних дій */
+.btn-main {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: 'Proxima Nova', -apple-system, sans-serif;
+    background: #1a1a1a;
+    color: #fff;
+    margin-bottom: 15px;
+    text-decoration: none;
+    border: 1px solid #1a1a1a;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Стан основної кнопки при наведенні */
+.btn-main:hover {
+    background: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+/* =========================
+   ГОЛОВНА СТОРІНКА
+========================= */
+
+/* Загальний фон і відступи головної сторінки */
+.landing-page-scroll {
+    background-color: #f7f8fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Центральний контейнер з обмеженою шириною */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+/* Hero-секція з головним зображенням і цитатою */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+/* Контейнер для головного зображення */
+.hero-image-container {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Головне зображення на першому екрані */
+.hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Текст цитати під головним зображенням */
+.hero-quote {
+    max-width: 800px;
+    text-align: center;
+    font-size: 20px;
+    font-style: italic;
+    color: #666;
+    line-height: 1.5;
+    padding: 20px 20px;
+    margin: 0;
+}
+
+/* Автор цитати */
+.quote-author {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 10px;
+    font-style: normal;
+    color: #333;
+}
+
+/* Інформаційна секція на головній сторінці */
+.content-section {
+    padding: 60px 0;
+    background-color: #ffffff;
+}
+
+/* Ряд із текстом і зображенням */
+.content-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* Ряд, де текст і зображення міняються місцями */
+.content-row.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Текстова частина інформаційної секції */
+.text-block {
+    flex: 1;
+}
+
+/* Заголовок у текстовому блоці */
+.text-block h2 {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+/* Абзаци в текстовому блоці */
+.text-block p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+    text-align: justify;
+    line-height: 1.7;
+}
+
+/* Частина секції із зображенням */
+.image-block {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Рамка навколо зображення */
+.image-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 1px;
+    background-color: #1a1a1a;
+    border: 1px solid #000;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    box-sizing: border-box;
+}
+
+/* Зображення всередині рамки */
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #333;
+    box-sizing: border-box;
+    display: block;
+}
+
+/* Секція із закликом до дії */
+.cta-section {
+    display: flex;
+    justify-content: center;
+}
+
+/* Картка CTA-блоку */
+.cta-card {
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Заголовок CTA-блоку */
+.cta-title {
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+/* Текст CTA-блоку */
+.cta-text {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   СТОРІНКА СИМУЛЯТОРА
+========================= */
+
+/* Основний контейнер симулятора */
+.app-container {
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+.sidebar, .projects-aside {
+    padding: 90px 30px 30px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 320px;
+    border-right: 1px solid #f0f0f0;
+}
+
+.projects-aside {
+    width: 320px;
+    border-left: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+/* Заголовки в лівій і правій панелі */
+.sidebar h2, .projects-aside h3 {
+    font-size: 13px;
+    color: #bbb;
+    letter-spacing: 1.2px;
+    margin: 0 0 30px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Група поля у формі */
+.field {
+    margin-bottom: 25px;
+}
+
+/* Підпис поля у формі */
+.field label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Текстове поле вводу */
+.text-input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+/* Активний стан текстового поля */
+.text-input:focus {
+    border-color: #1a1a1a;
+}
+
+/* Контейнер для вибору кольору */
+.picker-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f9f9f9;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+}
+
+/* Поле вибору кольору */
+input[type="color"] {
+    border: none;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* Група перемикачів */
+.radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Варіант перемикача */
+.radio-group label {
+    border: 2px solid #e0e0e0;
+    padding: 12px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.2s;
+    background: #fff;
+}
+
+/* Приховує стандартний radio input */
+.radio-group input {
+    display: none;
+}
+
+/* Стан варіанта перемикача при наведенні */
+.radio-group label:hover {
+    border-color: #ccc;
+}
+
+/* Активний вибраний варіант перемикача */
+.radio-group label:has(input:checked) {
+    background: #1a1a1a;
+    color: #fff;
+    border-color: #1a1a1a;
+}
+
+/* Центральна частина симулятора */
+.content-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* Ряд для порівняння зразків */
+.comparison-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Великий кольоровий зразок */
+.big-swatch {
+    width: 280px;
+    height: 280px;
+    border-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    margin-bottom: 10px;
+}
+
+/* Картка з аналізом кольорів */
+.analysis-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 20px;
+    border: 2px solid #f0f0f0;
+    width: 100%;
+    max-width: 610px;
+}
+
+/* Заголовок картки аналізу */
+.analysis-card h3 {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Один пункт інформації в аналізі */
+.info-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* Виділений заголовок пункту інформації */
+.info-item strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #222;
+    font-size: 15px;
+}
+
+/* Текст пункту інформації */
+.info-item p {
+    margin: 0;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Область, яка експортується */
+#export-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 25px;
+    width: 100%;
+}
+
+/* Кнопка експорту */
+.btn-export {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    background: #f5f5f5;
+    color: #444;
+    border: 2px solid #e0e0e0;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+/* Стан кнопки експорту при наведенні */
+.btn-export:hover {
+    background: #eaeaea;
+    border-color: #d0d0d0;
+    color: #1a1a1a;
+}
+
+/* =========================
+   СПИСОК ЗБЕРЕЖЕНИХ ПРОЄКТІВ
+========================= */
+
+/* Обгортка одного збереженого проєкту */
+.project-wrapper {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+/* Стан проєкту при наведенні */
+.project-wrapper:hover {
+    border-color: #ddd;
+}
+
+/* Посилання на проєкт */
+.project-item {
+    display: flex;
+    flex: 1;
+    gap: 15px;
+    padding: 12px;
+    text-decoration: none;
+    color: inherit;
+    align-items: center;
+}
+
+/* Блок з назвою і датою проєкту */
+.project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Назва проєкту */
+.project-info strong {
+    font-size: 14px;
+    color: #222;
+}
+
+/* Дата або додаткова інформація про проєкт */
+.project-info span {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* Кнопка видалення проєкту */
+.delete-btn {
+    padding: 15px;
+    color: #ccc;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+/* Стан кнопки видалення при наведенні */
+.delete-btn:hover {
+    color: #ff4d4d;
+    background: #fff5f5;
+}
+
+/* Маленьке прев’ю кольору в списку проєктів */
+.mini-preview {
+    width: 55px;
+    height: 45px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   АВТОРИЗАЦІЯ
+========================= */
+
+/* Фон і центрування сторінок авторизації */
+.auth-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #fafafa;
+    padding: 20px;
+}
+
+/* Картка форми авторизації */
+.auth-card {
+    background: #fff;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+    box-sizing: border-box;
+}
+
+/* Заголовок у картці авторизації */
+.auth-card h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+/* Підзаголовок у формі авторизації */
+.auth-subtitle {
+    margin-bottom: 25px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Нижня частина форми авторизації */
+.auth-footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Ряд з допоміжними посиланнями у формі */
+.form-utils {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
+/* Посилання “забули пароль” */
+.forgot-link {
+    color: #888;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Стан посилання “забули пароль” при наведенні */
+.forgot-link:hover {
+    color: #1a1a1a;
+    text-decoration: underline;
+}
+
+/* Другорядне посилання у формі */
+.secondary-link {
+    color: #1a1a1a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* =========================
+   ПРОФІЛЬ КОРИСТУВАЧА
+========================= */
+
+/* Картка профілю ширша за звичайну auth-картку */
+.profile-card {
+    max-width: 500px;
+}
+
+/* Блок з інформацією користувача в профілі */
+.profile-info-box {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    text-align: left;
+    border: 2px solid #eee;
+}
+
+/* Рядок інформації в профілі */
+.profile-info-box p {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+}
+
+/* Останній рядок інформації без нижнього відступу */
+.profile-info-box p:last-child {
+    margin: 0;
+}
+
+/* Секція всередині профілю */
+.profile-section {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+/* Малий заголовок секції профілю */
+.section-title {
+    font-size: 15px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* Група кнопок дій у профілі */
+.profile-actions-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Посилання виходу з акаунта */
+.logout-link {
+    color: #ff4d4d;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+/* =========================
+   СИСТЕМНІ ПОВІДОМЛЕННЯ
+========================= */
+
+/* Загальний стиль системного повідомлення */
+.flash-msg {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Повідомлення про успіх */
+.flash-success {
+    background-color: #e8f8f5;
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+/* Повідомлення про помилку */
+.flash-error {
+    background-color: #fdeded;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+}
